@@ -471,7 +471,6 @@ $("#menuWrapper").mouseleave(function () {
 });
 
 // trending slider
-// trending slider
 const slider = $("#productSlider");
 
 function updateButtons() {

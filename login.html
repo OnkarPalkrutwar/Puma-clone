@@ -44,7 +44,7 @@
 
                 <!-- Puma Logo -->
                 <a class="navbar-brand me-5 logo-center" href="home.html">
-                    <img src="D:\Super 30 Projects\Puma\Assets\Imgs\PumaLogo.svg" alt="Puma">
+                    <img src="Assets/Imgs/PumaLogo.svg" alt="Puma">
                 </a>
 
                 <div class="mobile-right">
@@ -298,18 +298,105 @@
 
         <h2>Login / Join Us</h2>
 
-        <label>PHONE <span>*</span></label>
+        <!-- View 1: OTP Login (Default) -->
+        <div id="view-otp" class="login-view">
+            <label>PHONE <span>*</span></label>
 
-        <div class="phone-box">
-            <span>+91</span>
-            <input type="text" id="phone" maxlength="10">
+            <div class="phone-box">
+                <span>+91</span>
+                <input type="text" id="phone" maxlength="10">
+            </div>
+
+            <button class="btn-puma-primary">GET OTP</button>
+
+            <p class="login-subtext text-center">An OTP will be sent to your mobile number for verification</p>
+
+            <div class="login-bottom-links">
+                <a href="#" class="switch-view" data-view="view-email-pass">LOGIN WITH EMAIL AND PASSWORD</a>
+                <a href="#" class="switch-view" data-view="view-phone-pass">LOGIN WITH PHONE AND PASSWORD</a>
+            </div>
         </div>
 
-        <button>GET OTP</button>
+        <!-- View 2: Email & Password Login -->
+        <div id="view-email-pass" class="login-view d-none">
+            <p class="view-subtitle">Enter your email and password to log in</p>
 
-        <p>An OTP will be sent to your mobile number for verification</p>
+            <label>EMAIL <span>*</span></label>
+            <div class="input-box">
+                <input type="email" placeholder="Email">
+            </div>
+
+            <label>PASSWORD <span>*</span></label>
+            <div class="input-box">
+                <input type="password" placeholder="Password">
+                <i class="bi bi-eye toggle-password"></i>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="rememberMe">
+                <span>Remember me on this computer</span>
+            </div>
+
+            <button class="btn-puma-primary">LOGIN</button>
+
+            <p class="login-subtext">By logging in, I confirm that I have read and accept the <a href="#">Terms and Conditions</a> and the <a href="#">Privacy Policy</a>.</p>
+
+            <div class="login-bottom-links">
+                <a href="#" class="switch-view" data-view="view-otp">LOGIN WITH OTP</a>
+                <a href="#" class="open-forgot-modal">FORGOTTEN YOUR PASSWORD?</a>
+            </div>
+        </div>
+
+        <!-- View 3: Phone & Password Login -->
+        <div id="view-phone-pass" class="login-view d-none">
+            <p class="view-subtitle">Please enter your phone and password to log in</p>
+
+            <label>PHONE <span>*</span></label>
+            <div class="phone-box">
+                <span>+91</span>
+                <input type="text" maxlength="10">
+            </div>
+
+            <label>PASSWORD <span>*</span></label>
+            <div class="input-box">
+                <input type="password" placeholder="Password">
+                <i class="bi bi-eye toggle-password"></i>
+            </div>
+
+            <p class="login-subtext">By logging in, I confirm that I have read and accept the <a href="#">Terms and Conditions</a> and the <a href="#">Privacy Policy</a>.</p>
+
+            <button class="btn-puma-primary">LOGIN</button>
+
+            <div class="login-bottom-links">
+                <a href="#" class="switch-view" data-view="view-otp">LOGIN WITH OTP</a>
+                <a href="#" class="open-forgot-modal">RESET PASSWORD</a>
+            </div>
+        </div>
 
     </div>
+
+    <!-- Forgotten Password Modal -->
+    <div id="forgotPasswordModal" class="forgot-modal-overlay">
+        <div id="forgotPasswordOverlay" style="position: absolute; width: 100%; height: 100%;"></div>
+        <div class="forgot-modal-content">
+            <span class="close-modal-btn" id="closeForgotModal"><i class="bi bi-x-lg"></i></span>
+            <div class="forgot-modal-header">
+                <h3>FORGOTTEN YOUR PASSWORD?</h3>
+            </div>
+            <div class="forgot-modal-body">
+                <p>Please provide your account email address to receive an email to reset your password.</p>
+                <label>EMAIL <span>*</span></label>
+                <div class="input-box">
+                    <input type="email" id="forgotEmailInput" placeholder="Email">
+                </div>
+                <button type="button" id="submitForgotBtn" class="btn-puma-black">SUBMIT</button>
+                <div id="forgotSuccessMsg" class="forgot-success-msg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up Toast Notification -->
+    <div id="toastNotification" class="toast-notification"></div>
 
 
     <!-- Footer -->
@@ -405,7 +492,7 @@
 
                     <div class="explore-apps">
 
-                        <div class="app-box">a
+                        <div class="app-box">
                             <img src="Assets/Imgs/puma-app.svg">
                         </div>
 
@@ -536,11 +623,11 @@
                         <div class="explore-apps">
 
                             <div class="app-box">
-                                <img src="D:\Super 30 Projects\Puma\Assets\Imgs\puma-app.svg">
+                                <img src="Assets/Imgs/puma-app.svg">
                             </div>
 
                             <div class="app-box">
-                                <img src="D:\Super 30 Projects\Puma\Assets\Imgs\puma-trac.svg">
+                                <img src="Assets/Imgs/puma-trac.svg">
                             </div>
 
                         </div>
@@ -556,12 +643,12 @@
 
                 <div class="payment-icons">
 
-                    <img src="D:\Super 30 Projects\Puma\Assets\Imgs\visa.svg">
-                    <img src="D:\Super 30 Projects\Puma\Assets\Imgs\mastercard.svg">
-                    <img src="D:\Super 30 Projects\Puma\Assets\Imgs\maestro.svg">
-                    <img src="D:\Super 30 Projects\Puma\Assets\Imgs\amex.svg">
-                    <img src="D:\Super 30 Projects\Puma\Assets\Imgs\upi.svg">
-                    <img src="D:\Super 30 Projects\Puma\Assets\Imgs\rupay.svg">
+                    <img src="Assets/Imgs/visa.svg">
+                    <img src="Assets/Imgs/mastercard.svg">
+                    <img src="Assets/Imgs/maestro.svg">
+                    <img src="Assets/Imgs/amex.svg">
+                    <img src="Assets/Imgs/upi.svg">
+                    <img src="Assets/Imgs/rupay.svg">
 
                 </div>
 
@@ -585,6 +672,7 @@
 
     </footer>
     <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
 </body>
 
 </html>
